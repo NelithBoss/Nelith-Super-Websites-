@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NELITH SUPER WEB 2027</title>
+<style>
+body {
+  margin: 0;
+  background: #090b16;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+header {
+  padding: 25px;
+  background: #17152e;
+  color: #a58aff;
+}
+h1 { font-size: 35px; }
+.hero { padding: 70px 15px; }
+.hero h2 { font-size: 40px; }
+span { color: #63e6e2; }
+button {
+  background: #8065ef;
+  color: white;
+  padding: 13px 22px;
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+  margin: 5px;
+}
+.card {
+  background: #171c33;
+  padding: 25px;
+  margin: 15px auto;
+  max-width: 450px;
+  border-radius: 15px;
+}
+input, textarea {
+  padding: 12px;
+  margin: 7px;
+  border-radius: 8px;
+  border: 0;
+  width: 80%;
+}
+#chat {
+  background: #171c33;
+  padding: 20px;
+  max-width: 450px;
+  margin: auto;
+  border-radius: 15px;
+}
+footer { padding: 30px; color: #aaa; }
+</style>
+</head>
+<body>
+
+<header>
+<h1>NELITH <span>SUPER WEB</span> 2027</h1>
+<p>WELCOME TO MY DIGITAL WORLD</p>
+</header>
+
+<section class="hero">
+<h2>ඔබේ ලෝකය.<br><span>ඔබේ Community එක.</span></h2>
+<p>අලුත් අත්දැකීම් සමඟ එකතු වෙන්න!</p>
+<button onclick="showLogin()">JOIN NOW</button>
+</section>
+
+<div class="card">
+<h2>👤 Create Account</h2>
+<input id="username" placeholder="ඔබේ නම">
+<input id="email" type="email" placeholder="Email">
+<input id="password" type="password" placeholder="Password">
+<button onclick="register()">Register</button>
+<p id="result"></p>
+</div>
+
+<div class="card">
+<h2>🌐 Community</h2>
+<textarea id="post" placeholder="ඔබේ අදහස ලියන්න"></textarea>
+<button onclick="addPost()">Post කරන්න</button>
+<div id="posts"></div>
+</div>
+
+<div class="card">
+<h2>🤖 NELITH AI ROBOT</h2>
+<div id="chat">
+<p>ආයුබෝවන්! මම Nelith Robot.</p>
+<input id="question" placeholder="ප්‍රශ්නයක් අහන්න">
+<button onclick="askRobot()">Send</button>
+<div id="answer"></div>
+</div>
+</div>
+
+<footer>
+© 2027 NELITH SUPER WEB
+</footer>
+
+<script>
+function showLogin() {
+ document.getElementById("username").focus();
+}
+
+function register() {
+ let name = document.getElementById("username").value;
+ let email = document.getElementById("email").value;
+ let password = document.getElementById("password").value;
+
+ if(!name || !email || !password) {
+   alert("සියලු විස්තර පුරවන්න!");
+   return;
+ }
+
+ document.getElementById("result").innerText =
+ "ආයුබෝවන් " + name + "!";
+}
+
+function addPost() {
+ let post = document.getElementById("post").value;
+ if(!post) return;
+ let p = document.createElement("p");
+ p.innerText = post;
+ document.getElementById("posts").prepend(p);
+ document.getElementById("post").value = "";
+}
+
+function askRobot() {
+ let q = document.getElementById("question").value;
+ let a = "ආයුබෝවන්! ඔබ ඇසුවේ: " + q +
+ ". මම Nelith Robot! 🤖";
+ document.getElementById("answer").innerText = a;
+}
+</script>
+
+</body>
+</html>
